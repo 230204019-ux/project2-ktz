@@ -1,0 +1,17 @@
+column,meaning,type,unit,allowed range / values,missing-value code
+train_id,Anonymous train code,categorical (ID),-,T00001-T09999,none
+arrival_border,Time the train arrived at the border station (Astana time UTC+5),datetime,YYYY-MM-DD HH:MM,2025-07-01 to 2026-06-30,none
+handover,Time the train was handed over to China (UTC+5 after cleaning),datetime,YYYY-MM-DD HH:MM,after arrival_border,empty = not handed over by 30 Jun 2026 or impossible date (censored)
+crossing,Border junction,categorical,-,Dostyk; Altynkol,none
+cargo_type,Main cargo of the train,categorical,-,grain; metals; ores and concentrates; oilseeds; chemicals; transit containers; other,none
+cargo_group,Grain or not (used in H0 #1),categorical,-,grain; non-grain,none
+flow,Kazakh export or transit through Kazakhstan,categorical,-,export; transit,none
+origin_region,Region the train was loaded in,categorical,-,Kazakh regions; Transit (Russia/Europe); unknown,unknown (~2% not recorded)
+wagons,Number of wagons,numeric (integer),wagons,40-71,none after cleaning (64 filled from tonnes)
+net_tonnes,Cargo weight,numeric,tonnes,1000-5500,none
+lab_inspection,1 if the cargo needs Chinese sampling / laboratory check,binary,0/1,0 or 1,none
+china_acceptance_trains_day,Trains the Chinese side accepted at this junction on the arrival day,numeric (integer),trains per day,6-15,none
+queue_trains_on_arrival,Trains already waiting at the same junction when this train arrived,numeric (integer),trains,0-100,none
+grain_cap_active,1 if KTZ's limit of 3 grain container trains a day was in force on arrival,binary,0/1,0 or 1,none
+wait_hours,Hours from arrival at the border to handover (target for H0 #1 and #3),numeric,hours,>0,empty = handover unknown (censored)
+delayed_48h,1 if the train waited more than 48 hours (target for H0 #2),binary,0/1,0 or 1,empty = handover unknown
